@@ -209,7 +209,7 @@ test('draft refuses: a claim with no source, a claim from an uncited source, no 
   }
 });
 
-test('example brand configs exist for acme, vallarian, globex', () => {
+test('example brand configs exist for acme, tristarian, globex', () => {
   for (const k of ['acme', 'vallarian', 'globex']) {
     const b = BRANDS[k];
     assert.ok(b.name && b.tone && b.audience && Array.isArray(b.banned_words), k);

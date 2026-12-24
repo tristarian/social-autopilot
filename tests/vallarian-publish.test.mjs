@@ -1,4 +1,4 @@
-// the vallarian publish step. the article engine grows a third
+// the tristarian publish step. the article engine grows a third
 // brand, "vallarian" (practical AI automation for small business), and its publish step opens a PR on
 // the site repo adding the post — the MERGE of that PR is the approval gate. The post it writes is exactly
 // the shape scripts/build-blog.mjs in the site repo consumes (vallarian/blog/posts/<slug>.json), so the engine
@@ -6,7 +6,7 @@
 //
 // The step publishes NOTHING by itself: it writes a post file, runs the site's generator, and opens a DRAFT PR.
 // Every shell command goes through an injected runner so the tests never touch a real repo, and refusals are
-// loud: archived items, uncited items, and anything that is not a vallarian blog article (including the TBD
+// loud: archived items, uncited items, and anything that is not a tristarian blog article (including the TBD
 // marker) never reach a PR. Every test here is red before the module exists.
 //
 // Facts 6-8 pin the gate note: the step runs with a team-member git identity and refuses a bot
@@ -79,7 +79,7 @@ test('fact 1 — a store record becomes exactly the post-JSON shape the site gen
   store.close();
 });
 
-test('fact 2 — refusals are loud: archived, uncited, not-vallarian, TBD — and none of them produce a post', () => {
+test('fact 2 — refusals are loud: archived, uncited, not-tristarian, TBD — and none of them produce a post', () => {
   const store = storeAt('refuse');
   const run = vallarianRun(store);
   assert.equal(run.ok, true, run.why);
@@ -97,7 +97,7 @@ test('fact 2 — refusals are loud: archived, uncited, not-vallarian, TBD — an
   const acmeItem = store.readItem(acme.item_id);
   const wrongBrand = postJsonFromRecord(acmeItem.record);
   assert.equal(wrongBrand.ok, false);
-  assert.match(wrongBrand.why, /vallarian/i);
+  assert.match(wrongBrand.why, /tristarian/i);
 
   const tbd = postJsonFromRecord({ ...item.record, canonical_url: 'TBD: needs a blog route' });
   assert.equal(tbd.ok, false);
@@ -144,7 +144,7 @@ test('fact 4 — a dirty site tree is refused before anything is written', () =>
   const store = storeAt('dirty');
   const run = vallarianRun(store);
   const repo = fakeSiteRepo();
-  const { calls, run: fakeRun } = recorder({ status: ' M vallarian/index.html\n' });
+  const { calls, run: fakeRun } = recorder({ status: ' M tristarian/index.html\n' });
   const out = publishItem({ store, itemId: run.item_id, siteRepo: repo, run: fakeRun });
   assert.equal(out.ok, false);
   assert.match(out.why, /dirty|uncommitted/i);

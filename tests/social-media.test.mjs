@@ -49,7 +49,7 @@ function stubFetch() {
   impl.calls = calls;
   return impl;
 }
-const hook300 = ('Vallarian agents now draft, review and ship the daily AI news digest on their own ').repeat(4).slice(0, 300);
+const hook300 = ('Tristarian agents now draft, review and ship the daily AI news digest on their own ').repeat(4).slice(0, 300);
 
 // ---- media card ----
 test('a 300-character hook is fitted: every line stays inside the canvas width estimate', () => {

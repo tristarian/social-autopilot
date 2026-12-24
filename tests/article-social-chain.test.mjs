@@ -12,7 +12,7 @@ import { BRANDS } from '../brands.mjs';
 import { clientForBrand } from '../social-run.mjs';
 import { chainArticleToSocial, mediumImportChecklist } from '../articles/social-chain.mjs';
 
-// The vallarian sample client resolves its network keys from these env names.
+// The tristarian sample client resolves its network keys from these env names.
 process.env.VALLARIAN_LI_NETWORK = 'vallarian_li';
 process.env.OWNER_LI_NETWORK = 'owner_li';
 
@@ -173,7 +173,7 @@ test('END TO END: chained item -> angles/pick/draft/tune (stub llm) -> approve -
   const { articleStore, socialStore, articleId, canonical } = ready();
   const chain = chainArticleToSocial({ articleStore, socialStore, articleId, brand: 'vallarian' });
   const id = chain.item_ids[0];
-  const brand = BRANDS.vallarian ?? { name: 'Vallarian', tone: 'plain' };
+  const brand = BRANDS.vallarian ?? { name: 'Tristarian', tone: 'plain' };
   const llm = async ({ task }) => {
     if (task === 'angles') return JSON.stringify({ angles: [1, 2, 3].map((n) => ({ hook: `Hook number ${n} about one workflow`, why_it_matters: `Reason ${n} for owners.`, source_urls: [canonical] })) });
     if (task === 'draft') return JSON.stringify({ text: `Pick one workflow you can measure. It beats five tools. ${canonical}`, claims: [{ claim: 'One measurable workflow beats five tools', source_url: canonical }] });

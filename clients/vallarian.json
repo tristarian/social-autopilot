@@ -1,7 +1,7 @@
 {
   "client": "vallarian",
   "brand": {
-    "name": "Vallarian",
+    "name": "Tristarian",
     "tone": "plain-spoken, concrete, no hype; an engineer explaining to a busy owner what it means for their business",
     "audience": "small business owners who want practical AI engineering without jargon",
     "ai_topics": true,

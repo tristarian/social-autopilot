@@ -134,7 +134,7 @@ test('prepare builds one caption per network, hosts cards, and writes ready_payl
   assert.match(r.preview, /acme_ig/); assert.match(r.preview, /acme_fb/); assert.match(r.preview, /\bx\b/);
 });
 
-test('prepare for vallarian carries the hosted card on BOTH LinkedIn networks (Make accepts media now)', async () => {
+test('prepare for tristarian carries the hosted card on BOTH LinkedIn networks (Make accepts media now)', async () => {
   const { deps, store } = setup();
   await propose({ brand: 'vallarian', topic: 'AI tools' }, deps);
   const r = await prepare({ item: 'vallarian-2026-12-08', angle: 'a1' }, deps);

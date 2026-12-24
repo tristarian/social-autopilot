@@ -127,4 +127,4 @@ tests/          the hermetic suite (node --test)
 
 ---
 
-© Vallarian. All rights reserved.
+© Tristarian. All rights reserved.
