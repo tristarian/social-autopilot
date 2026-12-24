@@ -95,8 +95,8 @@ test('fact 6 — the live brands.json: every brand\'s canonical base is a routed
   // Until it deploys, check-brand-routes.mjs reports it unresolved — that is the route checker's job, not a
   // reason to go back to guessing.
   assert.equal(String(brands.globex?.site), 'https://www.globex.example/journal', 'globex: /journal is the confirmed route');
-  if (brands.tristarian) {
-    assert.equal(String(brands.tristarian.site), 'https://www.example.com/vallarian/blog', 'tristarian: the blog route');
+  if (brands.vallarian) {
+    assert.equal(String(brands.vallarian.site), 'https://www.example.com/vallarian/blog', 'vallarian: the blog route');
   }
 });
 
