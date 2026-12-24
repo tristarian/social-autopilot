@@ -1,4 +1,4 @@
-// the vallarian publish step. the article engine grows a third
+// the tristarian publish step. the article engine grows a third
 // brand, "vallarian" (practical AI automation for small business), and its publish step opens a PR on
 // the site repo adding the post — the MERGE of that PR is the approval gate. This module is the step.
 //
@@ -7,7 +7,7 @@
 // nothing itself: no merge, no deploy, no post — the draft PR and its Vercel preview are what the approver sees, and
 // merging is his yes.
 //
-// Refusals are loud, lane-style: archived items, uncited items, and anything that is not a vallarian blog
+// Refusals are loud, lane-style: archived items, uncited items, and anything that is not a tristarian blog
 // article (a acme canonical, the TBD marker, a non-article kind) never reach a PR. A dirty site tree is
 // refused before a single file is written. Every shell command goes through the injected `run` so the tests
 // never touch a real repo (fact 3 of the lane tests pins the sequence).
@@ -41,7 +41,7 @@ const defaultRun = (cmd, args, opts = {}) =>
 /**
  * The store record of an article becomes the post-JSON the site generator consumes — same shape a human author
  * writes. Refuses: non-articles, archived items, anything without sourced citations, anything whose canonical
- * is not under the vallarian blog route (including the TBD marker), and empty bodies.
+ * is not under the tristarian blog route (including the TBD marker), and empty bodies.
  */
 export function postJsonFromRecord(record, { publishedAt } = {}) {
   if (!record || typeof record !== 'object') return { ok: false, why: 'no record to publish' };
@@ -58,7 +58,7 @@ export function postJsonFromRecord(record, { publishedAt } = {}) {
     return { ok: false, why: `the brand has no blog route yet ("${canonical}") — refusing to guess a canonical` };
   }
   if (!canonical.startsWith(`${VALL_BASE}/`)) {
-    return { ok: false, why: `the canonical "${canonical}" is not under the vallarian blog route (${VALL_BASE}/) — this publish step only publishes vallarian articles` };
+    return { ok: false, why: `the canonical "${canonical}" is not under the tristarian blog route (${VALL_BASE}/) — this publish step only publishes tristarian articles` };
   }
   if (!String(record.slug ?? '').trim() || !String(record.title ?? '').trim() || !String(record.body ?? '').trim()) {
     return { ok: false, why: 'the record is missing a slug, title, or body' };
